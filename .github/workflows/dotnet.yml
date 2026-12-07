@@ -7,6 +7,10 @@ on:
 jobs:
   build:
 
+    permissions:
+      contents: read
+      id-token: write
+
     runs-on: ubuntu-latest
 
     steps:
@@ -24,6 +28,13 @@ jobs:
     - name: Generate nuget package
       run: dotnet pack --configuration Release -o nupkg
       working-directory: ./src
+    - name: NuGet login
+      uses: NuGet/login@v1
+      id: nuget-login
+      with:
+        user: Edi_Wang
     - name: Push nuget package
-      run: dotnet nuget push **\*.nupkg -s 'https://api.nuget.org/v3/index.json' -k ${{secrets.NUGET_API_KEY}} --skip-duplicate
-      working-directory: ./src
+      run: dotnet nuget push '*.nupkg' -s 'https://api.nuget.org/v3/index.json' -k "$NUGET_API_KEY" --skip-duplicate
+      env:
+        NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+      working-directory: ./src/nupkg
