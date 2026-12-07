@@ -16,6 +16,8 @@ We need something similar in .NET Core, with a few differences:
 
 ## Usage
 
+Edi.RouteDebugger 1.13.0 targets ASP.NET Core on .NET 10 and .NET 11.
+
 ### Install From NuGet
 
 ```bash
